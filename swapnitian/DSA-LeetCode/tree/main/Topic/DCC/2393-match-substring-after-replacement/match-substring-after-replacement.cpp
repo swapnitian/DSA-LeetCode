@@ -4,7 +4,7 @@ public:
         int n = s.size();
         int l = sub.size();
 
-        map<char, unordered_set<char>> mp;
+        unordered_map<char, unordered_set<char>> mp;
         for(auto it : mappings){
             mp[it[0]].insert(it[1]);
         }
@@ -18,7 +18,6 @@ public:
                     found = false;
                     break;
                 }
-                
             }
             if(found) return true;
         }
