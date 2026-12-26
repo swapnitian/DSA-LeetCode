@@ -1,4 +1,23 @@
 class Solution {
+    int solve(vector<int> &nums, int goal){
+        if(goal < 0) return 0;
+        int n = nums.size();
+
+        int cnt = 0;
+        int i = 0;
+        int sum = 0;
+
+        for(int j = 0; j < n; j++){
+            sum += nums[j];
+
+            while(i <= j && sum > goal){
+                sum -= nums[i];
+                i++;
+            }
+            cnt += (j-i+1);
+        }
+        return cnt;
+    }
 public:
     int numSubarraysWithSum(vector<int>& nums, int goal) {
         int n = nums.size();
@@ -23,6 +42,6 @@ public:
             
         }
 
-        return ans;
+        return solve(nums, goal) - solve(nums, goal-1);
     }
 };
