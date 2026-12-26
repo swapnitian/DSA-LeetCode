@@ -3,19 +3,24 @@ public:
     int numSubarraysWithSum(vector<int>& nums, int goal) {
         int n = nums.size();
 
-        int sum = 0;
-        unordered_map<int,int> mp;
-        mp[0] = 1;
-
+        int curr_sum = 0;
+        int cnt_zero = 0;
         int ans = 0;
-        for(int i = 0; i < n; i++){
-            sum += nums[i];
+        int i = 0;
+        for(int j = 0; j < n; j++){
+            curr_sum += nums[j];
 
-            int val = sum - goal;
+            while(i < j && (nums[i] == 0 || curr_sum > goal)){
+                curr_sum -= nums[i];
 
-            if(mp.find(val) != mp.end()) ans += mp[val]; 
+                cnt_zero = (nums[i] == 0) ? cnt_zero + 1 : 0;
 
-            mp[sum]++;    
+                i++;
+            }
+
+            if(curr_sum == goal)
+                ans += 1 + cnt_zero;
+            
         }
 
         return ans;
