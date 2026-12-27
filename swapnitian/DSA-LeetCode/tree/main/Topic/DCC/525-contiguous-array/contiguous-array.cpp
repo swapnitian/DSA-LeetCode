@@ -11,11 +11,9 @@ public:
         for(int i = 0; i < n; i++){
             sum = (nums[i] == 1) ? sum+2 : sum-2;
 
-            int val = sum - 0;
-
-            if(idx.find(val) != idx.end()){
-                ans = max(ans,  i-idx[val]);
-            }else if(idx.find(val) == idx.end()) idx[sum] = i;
+            if(idx.find(sum) != idx.end()){
+                ans = max(ans,  i-idx[sum]);
+            }else if(idx.find(sum) == idx.end()) idx[sum] = i;
         }
 
         return ans;
