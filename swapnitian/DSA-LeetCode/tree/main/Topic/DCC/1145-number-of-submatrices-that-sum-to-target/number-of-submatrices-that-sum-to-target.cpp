@@ -9,15 +9,8 @@ public:
                 matrix[i][j] += matrix[i][j-1];
             }
         }
-        for(int i = 0; i < m; i++){
-            for(int j = 0; j < n; j++){
-                cout << matrix[i][j] << " ";
-            }
-            cout << endl;
-        }
 
         int ans = 0;
-        
         for(int st_col = 0; st_col < n; st_col++){
             for(int j = st_col; j < n; j++){
                 unordered_map<int,int> mp;
