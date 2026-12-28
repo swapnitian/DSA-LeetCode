@@ -15,8 +15,7 @@ public:
             } 
         }
         for(int i = 1; i < n; i++) diff[i] = diff[i] + diff[i-1];
-        for(int i = 0; i < n; i++) cout << diff[i] << " ";
-
+    
         for(int i = 0; i < n; i++){
             s[i] = char('a' + (s[i]-'a' + diff[i]%26 + 26)% 26);
         }
