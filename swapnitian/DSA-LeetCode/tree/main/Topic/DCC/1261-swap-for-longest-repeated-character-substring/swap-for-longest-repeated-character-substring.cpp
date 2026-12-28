@@ -21,11 +21,6 @@ public:
             if(text[i] == text[i+1]) suff[i] = suff[i+1] + 1;
             else suff[i] = 1;
         }
-
-        for(auto it : pref) cout << it << " ";
-        cout << endl;
-        for(auto it : suff) cout << it << " ";
-
         int ans = max(pref[0], suff[n-1]);
 
         for(int i = 1; i < n-1; i++){
