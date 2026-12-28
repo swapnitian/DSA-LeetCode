@@ -1,49 +1,30 @@
 class Solution {
 public:
     int maxRepOpt1(string text) {
+        // S L I D I N G _ W I N D O W
+
         int n = text.size();
         vector<int> freq(26, 0);
-        if(n == 2) return (text[0] == text[n-1]) ? 2 : 1;
-
-        vector<int> pref(n, 0);
-        pref[0] = 1;
-        freq[text[0]-'a']++;
-        for(int i = 1; i < n; i++){
-            if(text[i] == text[i-1]) pref[i] = pref[i-1] + 1;
-            else pref[i] = 1;
-
+        for(int i = 0; i < n; i++){
             freq[text[i]-'a']++;
         }
-        vector<int> suff(n, 0);
-        suff[n-1] = 1;
+        int ans = 1;
+        for(char ch = 'a'; ch <= 'z'; ch++){
+            int i = 0; int j = 0;
+            int diff_char = 0;
 
-        for(int i = n-2; i >= 0; i--){
-            if(text[i] == text[i+1]) suff[i] = suff[i+1] + 1;
-            else suff[i] = 1;
-        }
-        int ans = max(pref[0], suff[n-1]);
+            while(j < n){
+                if(text[j] != ch) diff_char++;
 
-        for(int i = 1; i < n-1; i++){
-            if(text[i] != text[i-1]){
-                if(text[i-1] == text[i+1]){
-                    int score = pref[i-1] + suff[i+1];
-                    int ch = text[i-1]-'a';
-                    if(freq[ch] - pref[i-1] - suff[i+1] > 0) score++;
-
-                    ans = max(ans, score); 
-                }else{
-                    int ch1 = text[i-1] - 'a';
-                    int ch2 = text[i+1] - 'a';
-
-                    int score1 = pref[i-1] + ((freq[ch1]-pref[i-1] > 0) ? 1 : 0);
-                    int score2 = suff[i+1] + ((freq[ch2]-suff[i+1] > 0) ? 1 : 0);
-
-                    ans = max(ans, max(score1, score2));
+                while(diff_char > 1){
+                    if(text[i] != ch) diff_char--;
+                    i++;
                 }
+                int score = j-i+1;
+                ans = max(ans, min(score, freq[ch-'a']));  
+                j++;
             }
-            ans = max(max(pref[i], suff[i]), ans);
         }
-
         return ans;
     }
 };
