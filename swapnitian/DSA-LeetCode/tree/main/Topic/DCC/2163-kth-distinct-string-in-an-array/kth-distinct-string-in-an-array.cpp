@@ -2,26 +2,20 @@ class Solution {
 public:
     string kthDistinct(vector<string>& arr, int k) {
         int n = arr.size();
-
-        vector<pair<int,string>> v;
         unordered_map<string,int> mp;
-        unordered_map<string,int> idx;
 
+        for(int i = 0; i < n; i++) mp[arr[i]]++;
+
+        int cnt = 0;
         for(int i = 0; i < n; i++){
-            mp[arr[i]]++;
+            if(mp[arr[i]] > 1) continue;
 
-            idx[arr[i]] = i;
+            cnt++;
+            if(cnt == k){
+                return arr[i];
+            }
         }
 
-        for(auto it : mp){
-            if(it.second > 1) continue; 
-        
-            v.push_back({idx[it.first], it.first});
-        }
-        sort(v.begin(), v.end());
-
-        if(k > v.size()) return "";
-
-        return v[k-1].second;
+        return "";
     }
 };
